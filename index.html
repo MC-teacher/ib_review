@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Math AA HL — Concept Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #E2DDD6;
+    --border2: #CAC5BC;
+    --text: #1A1814;
+    --muted: #6B6660;
+    --hint: #A09B94;
+    --accent-blue: #1B4FD8;
+    --accent-blue-bg: #EEF2FF;
+    --accent-blue-border: #C7D4FA;
+    --accent-green: #1A6B3A;
+    --accent-green-bg: #EDFAF3;
+    --accent-green-border: #B6E8CC;
+    --accent-amber: #7A4800;
+    --accent-amber-bg: #FFF8EC;
+    --accent-amber-border: #F5D98B;
+    --accent-red: #8B1A1A;
+    --accent-red-bg: #FFF0F0;
+    --accent-red-border: #F5C0C0;
+    --accent-purple: #4A1D96;
+    --accent-purple-bg: #F3EEFF;
+    --accent-purple-border: #D4BFFA;
+    --mono: 'DM Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Outfit', sans-serif;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text);
+    white-space: nowrap;
+    margin-right: 2rem;
+    flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--accent-blue); }
+  .nav-tabs { display: flex; gap: 0; flex-shrink: 0; }
+  .nav-tab {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    padding: 0 1rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: var(--sans);
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); font-weight: 500; }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .hero {
+    padding: 3.5rem 2rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 0.6rem;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .content-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-sep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2.5rem 0 1.25rem;
+  }
+  .section-num {
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--mono);
+    color: var(--hint);
+    flex-shrink: 0;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards { display: flex; flex-direction: column; gap: 8px; }
+
+  /* ── CONCEPT CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card.open { border-color: var(--border2); }
+
+  .card-trigger {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: var(--sans);
+  }
+  .card-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .card.open .card-dot { transform: scale(1.35); }
+  .card-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .card-tag {
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--mono);
+    padding: 2px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .card-arrow {
+    color: var(--hint);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+  .card.open .card-arrow { transform: rotate(180deg); }
+
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .card.open .card-body { max-height: 1200px; }
+
+  .card-inner {
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 1.25rem 1.25rem 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) {
+    .card-inner { grid-template-columns: 1fr; }
+  }
+  .card-inner.single { grid-template-columns: 1fr; }
+
+  .panel-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 8px;
+  }
+
+  /* formulas */
+  .formula-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.85rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .formula-block:last-child { margin-bottom: 0; }
+
+  /* steps */
+  .steps { display: flex; flex-direction: column; gap: 7px; }
+  .step { display: flex; gap: 10px; align-items: flex-start; }
+  .step-n {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--mono);
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-t {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .step-t strong { font-weight: 500; color: var(--text); }
+
+  /* note */
+  .note-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .note-text strong { font-weight: 500; color: var(--text); }
+
+  /* warning */
+  .warn {
+    background: var(--accent-amber-bg);
+    border: 1px solid var(--accent-amber-border);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.85rem;
+    font-size: 13px;
+    color: var(--accent-amber);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* example block */
+  .example-block {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .ex-q {
+    background: var(--surface2);
+    padding: 0.6rem 0.85rem;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    font-style: italic;
+  }
+  .ex-a {
+    padding: 0.6rem 0.85rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--surface);
+  }
+
+  /* colored dots per chapter */
+  .dot-blue { background: var(--accent-blue); }
+  .dot-green { background: var(--accent-green); }
+  .dot-amber { background: var(--accent-amber); }
+  .dot-purple { background: var(--accent-purple); }
+
+  /* tags */
+  .tag-blue { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid var(--accent-blue-border); }
+  .tag-green { background: var(--accent-green-bg); color: var(--accent-green); border: 1px solid var(--accent-green-border); }
+  .tag-amber { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border); }
+  .tag-purple { background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid var(--accent-purple-border); }
+
+  /* ── HOME PAGE ── */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 2rem;
+  }
+  .home-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .home-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+  .home-card-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--hint);
+    margin-bottom: 0.5rem;
+  }
+  .home-card-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.25;
+  }
+  .home-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .home-card-bar {
+    height: 3px;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
+
+  /* sub-label inside card */
+  .sub-l {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 6px;
+    margin-top: 0.75rem;
+  }
+  .sub-l:first-child { margin-top: 0; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IB Math <span>AA HL</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Overview</button>
+    <button class="nav-tab" onclick="showPage('log')">1 · Logarithms</button>
+    <button class="nav-tab" onclick="showPage('trig')">2 · Trigonometry</button>
+    <button class="nav-tab" onclick="showPage('seq')">3 · Sequences</button>
+    <button class="nav-tab" onclick="showPage('ind')">4 · Induction</button>
+    <button class="nav-tab" onclick="showPage('fn')">5 · Functions</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════ HOME ══════════════════════ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">2026학년도 1학기 1차 정기시험</div>
+    <h1 class="hero-title">Concept Review</h1>
+    <p class="hero-sub">Core concepts, key formulas, and worked examples — organised by topic.</p>
+  </div>
+  <div class="content-wrap" style="padding-top:0">
+    <div class="home-grid">
+      <div class="home-card" onclick="showPage('log')">
+        <div class="home-card-num">01</div>
+        <div class="home-card-title">Logarithms &amp; exponentials</div>
+        <div class="home-card-sub">Log laws · solving equations · graph transformations · decay models</div>
+        <div class="home-card-bar" style="background:var(--accent-blue)"></div>
+      </div>
+      <div class="home-card" onclick="showPage('trig')">
+        <div class="home-card-num">02</div>
+        <div class="home-card-title">Trigonometry</div>
+        <div class="home-card-sub">Sine &amp; cosine rule · area · trig equations · modelling</div>
+        <div class="home-card-bar" style="background:var(--accent-green)"></div>
+      </div>
+      <div class="home-card" onclick="showPage('seq')">
+        <div class="home-card-num">03</div>
+        <div class="home-card-title">Sequences &amp; series</div>
+        <div class="home-card-sub">Arithmetic · geometric · compound interest · real terms</div>
+        <div class="home-card-bar" style="background:var(--accent-amber)"></div>
+      </div>
+      <div class="home-card" onclick="showPage('ind')">
+        <div class="home-card-num">04</div>
+        <div class="home-card-title">Mathematical induction</div>
+        <div class="home-card-sub">Proof structure · divisibility · conclusion wording</div>
+        <div class="home-card-bar" style="background:var(--accent-red)"></div>
+      </div>
+      <div class="home-card" onclick="showPage('fn')">
+        <div class="home-card-num">05</div>
+        <div class="home-card-title">Functions</div>
+        <div class="home-card-sub">ln domain/range · inverse functions · intersections</div>
+        <div class="home-card-bar" style="background:var(--accent-purple)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 1: LOGARITHMS ══════════════════════ -->
+<div id="log" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Chapter 01</div>
+    <h1 class="hero-title">Logarithms &amp; exponentials</h1>
+    <p class="hero-sub">From the definition through to decay models.</p>
+  </div>
+  <div class="content-wrap">
+
+    <div class="cards">
+
+      <!-- Card: Log laws -->
+      <div class="card" id="c-log1">
+        <button class="card-trigger" onclick="toggleCard('c-log1')">
+          <span class="card-dot dot-blue"></span>
+          <span class="card-name">Log laws</span>
+          <span class="card-tag tag-blue">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Core rules</div>
+              <div class="formula-block">log<sub>a</sub>(xy)  = log<sub>a</sub>x + log<sub>a</sub>y</div>
+              <div class="formula-block">log<sub>a</sub>(x/y) = log<sub>a</sub>x − log<sub>a</sub>y</div>
+              <div class="formula-block">log<sub>a</sub>(xⁿ) = n · log<sub>a</sub>x</div>
+              <div class="formula-block">log<sub>a</sub>x = log<sub>b</sub>x / log<sub>b</sub>a  (change of base)</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Combining ln -->
+      <div class="card" id="c-log2">
+        <button class="card-trigger" onclick="toggleCard('c-log2')">
+          <span class="card-dot dot-blue"></span>
+          <span class="card-name">Combining ln expressions</span>
+          <span class="card-tag tag-blue">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Rule</div>
+              <div class="formula-block">p·ln a + q·ln b = ln(aᵖ · bq)</div>
+              <div class="warn">Subtraction → division inside ln, not multiplication.</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Exact log values -->
+      <div class="card" id="c-log3">
+        <button class="card-trigger" onclick="toggleCard('c-log3')">
+          <span class="card-dot dot-blue"></span>
+          <span class="card-name">Exact log values</span>
+          <span class="card-tag tag-blue">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Key identity</div>
+              <div class="formula-block">log<sub>a</sub>(aⁿ) = n</div>
+              <div class="panel-label" style="margin-top:0.75rem">Strategy</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span class="step-t">Rewrite the argument as a <strong>power of the base</strong></span></div>
+                <div class="step"><span class="step-n">2</span><span class="step-t">Read off the exponent directly</span></div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Solving log equations -->
+      <div class="card" id="c-log4">
+        <button class="card-trigger" onclick="toggleCard('c-log4')">
+          <span class="card-dot dot-blue"></span>
+          <span class="card-name">Solving log equations</span>
+          <span class="card-tag tag-blue">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Type A — basic form</div>
+              <div class="formula-block">log<sub>a</sub>(expr) = n
+→  expr = aⁿ</div>
+              <div class="panel-label" style="margin-top:0.75rem">Type B — exponential</div>
+              <div class="formula-block">A · bˣ = C
+→  bˣ = C/A
+→  x = log(C/A) / log(b)</div>
+              <div class="warn">Always check: argument of log must be &gt; 0</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Graph transformations -->
+      <div class="card" id="c-log5">
+        <button class="card-trigger" onclick="toggleCard('c-log5')">
+          <span class="card-dot dot-blue"></span>
+          <span class="card-name">Graph transformations of ln x</span>
+          <span class="card-tag tag-blue">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Order matters</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span class="step-t"><strong>Translate right a:</strong> ln x → ln(x − a)</span></div>
+                <div class="step"><span class="step-n">2</span><span class="step-t"><strong>Translate down b:</strong> subtract b</span></div>
+                <div class="step"><span class="step-n">3</span><span class="step-t"><strong>Reflect in x-axis:</strong> multiply by −1</span></div>
+                <div class="step"><span class="step-n">4</span><span class="step-t"><strong>Rewrite</strong> as a single log using log laws</span></div>
+              </div>
+              <div class="formula-block" style="margin-top:10px">−[ln(x−a) − b]
+= b − ln(x−a)
+= ln(eᵇ/(x−a))</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Exponential decay model -->
+      <div class="card" id="c-log6">
+        <button class="card-trigger" onclick="toggleCard('c-log6')">
+          <span class="card-dot dot-blue"></span>
+          <span class="card-name">Exponential decay model</span>
+          <span class="card-tag tag-blue">application</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">General form</div>
+              <div class="formula-block">Q(t) = Q₀ · rᵗ  (0 &lt; r &lt; 1)</div>
+              <div class="panel-label" style="margin-top:0.75rem">Steps to find time</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span class="step-t">Set up the inequality: <strong>Q₀ · rᵗ &lt; threshold</strong></span></div>
+                <div class="step"><span class="step-n">2</span><span class="step-t">Divide both sides by Q₀</span></div>
+                <div class="step"><span class="step-n">3</span><span class="step-t">Take log of both sides</span></div>
+                <div class="step"><span class="step-n">4</span><span class="step-t"><strong>Flip inequality</strong> when dividing by log r (negative!)</span></div>
+                <div class="step"><span class="step-n">5</span><span class="step-t">Round up to get first <strong>complete day/unit</strong></span></div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 2: TRIGONOMETRY ══════════════════════ -->
+<div id="trig" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Chapter 02</div>
+    <h1 class="hero-title">Trigonometry</h1>
+    <p class="hero-sub">From triangle rules to modelling real-world periodic phenomena.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="cards">
+
+      <!-- Sine rule -->
+      <div class="card" id="c-t1">
+        <button class="card-trigger" onclick="toggleCard('c-t1')">
+          <span class="card-dot dot-green"></span>
+          <span class="card-name">Sine rule</span>
+          <span class="card-tag tag-green">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Formula</div>
+              <div class="formula-block">a/sin A = b/sin B = c/sin C</div>
+              <div class="panel-label" style="margin-top:0.75rem">When to use</div>
+              <p class="note-text">You know an <strong>angle and its opposite side</strong>, plus one more piece (AAS or ASA).</p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Cosine rule -->
+      <div class="card" id="c-t2">
+        <button class="card-trigger" onclick="toggleCard('c-t2')">
+          <span class="card-dot dot-green"></span>
+          <span class="card-name">Cosine rule</span>
+          <span class="card-tag tag-green">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Formulas</div>
+              <div class="formula-block">a² = b² + c² − 2bc·cos A</div>
+              <div class="formula-block">cos A = (b² + c² − a²) / 2bc</div>
+              <div class="panel-label" style="margin-top:0.75rem">When to use</div>
+              <p class="note-text">SAS → find third side. &nbsp; SSS → find an angle.</p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Area -->
+      <div class="card" id="c-t3">
+        <button class="card-trigger" onclick="toggleCard('c-t3')">
+          <span class="card-dot dot-green"></span>
+          <span class="card-name">Area of a triangle</span>
+          <span class="card-tag tag-green">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Formula</div>
+              <div class="formula-block">Area = ½ ab · sin C</div>
+              <p class="note-text" style="margin-top:8px">C is the <strong>included angle</strong> between sides a and b.</p>
+              <div class="warn">sin C = sin(180°−C), so check if an obtuse angle is also valid.</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Trig equations -->
+      <div class="card" id="c-t4">
+        <button class="card-trigger" onclick="toggleCard('c-t4')">
+          <span class="card-dot dot-green"></span>
+          <span class="card-name">Solving trig equations</span>
+          <span class="card-tag tag-green">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">General approach</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span class="step-t">Isolate sin / cos / tan</span></div>
+                <div class="step"><span class="step-n">2</span><span class="step-t">Find the <strong>reference angle</strong></span></div>
+                <div class="step"><span class="step-n">3</span><span class="step-t">Use CAST to find all solutions in the given domain</span></div>
+                <div class="step"><span class="step-n">4</span><span class="step-t">For double angles expand with identities first</span></div>
+              </div>
+              <div class="panel-label" style="margin-top:0.75rem">Key identities</div>
+              <div class="formula-block">sin²x + cos²x = 1
+sin 2x = 2 sin x cos x
+cos 2x = 1 − 2sin²x</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Modelling -->
+      <div class="card" id="c-t5">
+        <button class="card-trigger" onclick="toggleCard('c-t5')">
+          <span class="card-dot dot-green"></span>
+          <span class="card-name">Modelling</span>
+          <span class="card-tag tag-green">application</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">General form</div>
+              <div class="formula-block">h(t) = a·cos(bt) + c</div>
+              <div class="panel-label" style="margin-top:0.75rem">Identifying parameters</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">a</span><span class="step-t"><strong>Amplitude</strong> = (max − min) / 2</span></div>
+                <div class="step"><span class="step-n">c</span><span class="step-t"><strong>Midline</strong> = (max + min) / 2</span></div>
+                <div class="step"><span class="step-n">b</span><span class="step-t"><strong>b</strong> = 360° / period (degrees)</span></div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 3: SEQUENCES ══════════════════════ -->
+<div id="seq" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Chapter 03</div>
+    <h1 class="hero-title">Sequences &amp; series</h1>
+    <p class="hero-sub">Arithmetic, geometric, and financial applications.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="cards">
+
+      <!-- Arithmetic -->
+      <div class="card" id="c-s1">
+        <button class="card-trigger" onclick="toggleCard('c-s1')">
+          <span class="card-dot dot-amber"></span>
+          <span class="card-name">Arithmetic sequence</span>
+          <span class="card-tag tag-amber">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Formulas</div>
+              <div class="formula-block">uₙ = u₁ + (n−1)d</div>
+              <div class="formula-block">Sₙ = n/2 · (2u₁ + (n−1)d)
+   = n/2 · (u₁ + uₙ)</div>
+              <div class="panel-label" style="margin-top:0.75rem">Finding d from two terms</div>
+              <div class="formula-block">d = (uₘ − uₙ) / (m − n)</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Geometric -->
+      <div class="card" id="c-s2">
+        <button class="card-trigger" onclick="toggleCard('c-s2')">
+          <span class="card-dot dot-amber"></span>
+          <span class="card-name">Geometric sequence</span>
+          <span class="card-tag tag-amber">formula</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Formulas</div>
+              <div class="formula-block">uₙ = u₁ · r^(n−1)</div>
+              <div class="formula-block">Sₙ = u₁(rⁿ − 1)/(r − 1)  (r ≠ 1)</div>
+              <div class="panel-label" style="margin-top:0.75rem">Geometric mean check</div>
+              <div class="formula-block">If p, q, s are in GP: q² = p · s</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Compound interest & real terms -->
+      <div class="card" id="c-s3">
+        <button class="card-trigger" onclick="toggleCard('c-s3')">
+          <span class="card-dot dot-amber"></span>
+          <span class="card-name">Compound interest &amp; real terms</span>
+          <span class="card-tag tag-amber">application</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Compound interest</div>
+              <div class="formula-block">V = P · (1 + r/100)ⁿ</div>
+              <div class="panel-label" style="margin-top:0.75rem">Real-terms value</div>
+              <div class="formula-block">real rate ≈ c − i
+(c = interest %, i = inflation %)</div>
+              <div class="formula-block">Real value = P · (1 + (c−i)/100)ⁿ</div>
+              <div class="warn">If c − i is negative, the value decreases in real terms.</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Schemes A & B -->
+      <div class="card" id="c-s4">
+        <button class="card-trigger" onclick="toggleCard('c-s4')">
+          <span class="card-dot dot-amber"></span>
+          <span class="card-name">Scheme A vs Scheme B</span>
+          <span class="card-tag tag-amber">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Scheme A — arithmetic</div>
+              <div class="formula-block">Aₙ = P + n·k  (adds £k each year)</div>
+              <div class="panel-label" style="margin-top:0.75rem">Scheme B — geometric</div>
+              <div class="formula-block">Bₙ = P · (1 + r/100)ⁿ</div>
+              <p class="note-text" style="margin-top:8px">For small n, A can be larger. For large n, B always wins (exponential growth).</p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 4: INDUCTION ══════════════════════ -->
+<div id="ind" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Chapter 04</div>
+    <h1 class="hero-title">Mathematical induction</h1>
+    <p class="hero-sub">A structured proof technique for statements about positive integers.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="cards">
+
+      <!-- Proof structure -->
+      <div class="card" id="c-i1">
+        <button class="card-trigger" onclick="toggleCard('c-i1')">
+          <span class="card-dot" style="background:var(--accent-red)"></span>
+          <span class="card-name">Proof structure</span>
+          <span class="card-tag" style="background:var(--accent-red-bg);color:var(--accent-red);border:1px solid var(--accent-red-border)">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div>
+                <div class="panel-label">Four required steps</div>
+                <div class="steps">
+                  <div class="step"><span class="step-n">1</span><span class="step-t"><strong>Base case (n = 1):</strong> show P(1) is true directly by calculation</span></div>
+                  <div class="step"><span class="step-n">2</span><span class="step-t"><strong>Inductive hypothesis:</strong> assume P(k) is true — write it out explicitly</span></div>
+                  <div class="step"><span class="step-n">3</span><span class="step-t"><strong>Inductive step:</strong> prove P(k+1) is true, using the hypothesis</span></div>
+                  <div class="step"><span class="step-n">4</span><span class="step-t"><strong>Conclusion:</strong> "By PMI, P(n) is true for all n ∈ ℤ⁺"</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="panel-label">Divisibility tip</div>
+                <p class="note-text">Write f(k+1) in terms of f(k). Show the remainder is also a multiple of the target divisor.</p>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 5: FUNCTIONS ══════════════════════ -->
+<div id="fn" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Chapter 05</div>
+    <h1 class="hero-title">Functions</h1>
+    <p class="hero-sub">Logarithmic functions, domain, range, and inverse functions.</p>
+  </div>
+  <div class="content-wrap">
+    <div class="cards">
+
+      <!-- ln domain/range/asymptote -->
+      <div class="card" id="c-f1">
+        <button class="card-trigger" onclick="toggleCard('c-f1')">
+          <span class="card-dot dot-purple"></span>
+          <span class="card-name">f(x) = ln(x + a) + b — key features</span>
+          <span class="card-tag tag-purple">concept</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Features</div>
+              <div class="formula-block">Vertical asymptote: x = −a
+Domain: x > −a
+Range: all real numbers (ℝ)</div>
+              <p class="note-text" style="margin-top:8px">The graph never crosses x = −a. As x → −a⁺, f → −∞.</p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Solving ln equations -->
+      <div class="card" id="c-f2">
+        <button class="card-trigger" onclick="toggleCard('c-f2')">
+          <span class="card-dot dot-purple"></span>
+          <span class="card-name">Solving ln equations</span>
+          <span class="card-tag tag-purple">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Steps</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span class="step-t">Isolate the ln term</span></div>
+                <div class="step"><span class="step-n">2</span><span class="step-t">Exponentiate both sides: <strong>ln(A) = B → A = eᴮ</strong></span></div>
+                <div class="step"><span class="step-n">3</span><span class="step-t">Solve for x</span></div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Inverse functions -->
+      <div class="card" id="c-f3">
+        <button class="card-trigger" onclick="toggleCard('c-f3')">
+          <span class="card-dot dot-purple"></span>
+          <span class="card-name">Inverse functions</span>
+          <span class="card-tag tag-purple">technique</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">How to find f⁻¹</div>
+              <div class="steps">
+                <div class="step"><span class="step-n">1</span><span class="step-t">Write <strong>y = f(x)</strong></span></div>
+                <div class="step"><span class="step-n">2</span><span class="step-t"><strong>Swap x and y</strong></span></div>
+                <div class="step"><span class="step-n">3</span><span class="step-t">Solve for y → this is f⁻¹(x)</span></div>
+              </div>
+              <div class="formula-block" style="margin-top:10px">Domain of f⁻¹ = Range of f
+Range  of f⁻¹ = Domain of f</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Intersection on y = x -->
+      <div class="card" id="c-f4">
+        <button class="card-trigger" onclick="toggleCard('c-f4')">
+          <span class="card-dot dot-purple"></span>
+          <span class="card-name">Intersection of f and f⁻¹</span>
+          <span class="card-tag tag-purple">concept</span>
+          <span class="card-arrow">&#8964;</span>
+        </button>
+        <div class="card-body">
+          <div class="card-inner single">
+            <div>
+              <div class="panel-label">Key fact</div>
+              <p class="note-text">The graphs of f and f⁻¹ are <strong>reflections of each other in y = x</strong>. They intersect <em>on</em> the line y = x.</p>
+              <div class="panel-label" style="margin-top:0.75rem">To find intersection</div>
+              <div class="formula-block">Set f(x) = x and solve.
+(This gives the same result as f(x) = f⁻¹(x)
+when they meet on y = x.)</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = ['home','log','trig','seq','ind','fn'].indexOf(id);
+    document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
